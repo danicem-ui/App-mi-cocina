@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-gourmet-950: #0a0a0a;
+  --color-gourmet-900: #171717;
+  --color-gourmet-800: #262626;
+  --color-gourmet-700: #404040;
+  --color-gourmet-600: #525252;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+}
+
+body {
+  background-color: var(--color-gourmet-950);
+  color: #e2e8f0;
+  min-height: 100vh;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(64, 64, 64, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(82, 82, 82, 0.3) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Custom Markdown styles */
+.prose {
+  @apply text-slate-300 leading-relaxed;
+}
+.prose h1, .prose h2, .prose h3 {
+  @apply font-serif text-accent-400 mb-4 mt-6 first:mt-0 font-medium tracking-wide;
+}
+.prose h1 { @apply text-3xl; }
+.prose h2 { @apply text-2xl border-b border-gourmet-700/50 pb-2 inline-block; }
+.prose h3 { @apply text-xl text-accent-500/90; }
+.prose p { @apply mb-4 leading-relaxed; }
+.prose ul, .prose ol { @apply mb-4 pl-6 space-y-2; }
+.prose ul { @apply list-disc; }
+.prose ol { @apply list-decimal; }
+.prose li::marker { @apply text-gourmet-600; }
+.prose strong { @apply text-white font-semibold; }
+.prose blockquote { @apply pl-4 border-l-2 border-accent-500/50 italic text-slate-400 mb-4 bg-gourmet-900/30 py-3 pr-4 rounded-r-lg; }
+.prose hr { @apply border-gourmet-800 my-8; }
